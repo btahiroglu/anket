@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Göksu Taşeli Havzası Tarım Anketi - Offline-First PWA">
+  <meta name="theme-color" content="#2c5f2d">
+
+  <title>Göksu Taşeli Havzası Anket Sistemi</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- SurveyJS CSS (MIT License) -->
+  <link href="https://unpkg.com/survey-core@1.9.131/defaultV2.min.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+</head>
+<body>
+  <div id="app">
+    <!-- ===== HEADER ===== -->
+    <header>
+      <h1>🌱 Göksu Taşeli Havzası</h1>
+      <div class="header-actions">
+        <span id="status" class="online">Çevrimiçi</span>
+        <button id="btnSettings" class="btn-small">⚙️ Ayarlar</button>
+        <button id="btnDevTools" class="btn-small" style="display:none">🛠️ DevTools</button>
+      </div>
+    </header>
+
+    <!-- ===== SETTINGS MODAL ===== -->
+    <div id="settingsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>⚙️ Anketör Ayarları</h2>
+          <button type="button" class="modal-close" id="closeSettings">&times;</button>
+        </div>
+        <form id="settingsForm">
+          <div>
+            <label for="settingsName">Adınız Soyadınız *</label>
+            <input type="text" id="settingsName" name="name" required placeholder="Örn: Ahmet Yılmaz">
+          </div>
+
+          <div>
+            <label for="settingsEmail">E-posta Adresi *</label>
+            <input type="email" id="settingsEmail" name="email" required placeholder="ornek@email.com">
+          </div>
+
+          <div>
+            <label for="settingsPhone">Telefon *</label>
+            <input type="tel" id="settingsPhone" name="phone" required placeholder="5551234567" pattern="[0-9]{10}">
+          </div>
+
+          <fieldset>
+            <legend>Çalışma İlçeleriniz *</legend>
+            <div class="checkbox-group" id="ilceCheckboxes">
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Karaman Merkez Köyleri">
+                Karaman Merkez Köyleri
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Karaman Ermenek">
+                Karaman Ermenek
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Karaman Başyayla">
+                Karaman Başyayla
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Karaman Sarıveliler">
+                Karaman Sarıveliler
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Ahırlı">
+                Konya Ahırlı
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Akören">
+                Konya Akören
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Bozkır">
+                Konya Bozkır
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Taşkent">
+                Konya Taşkent
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Hadim">
+                Konya Hadim
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Yalıhüyük">
+                Konya Yalıhüyük
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="ilce" value="Konya Güneysınır">
+                Konya Güneysınır
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary">💾 Kaydet</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== NEW SURVEY MODAL ===== -->
+    <div id="newSurveyModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>➕ Yeni Anket Planla</h2>
+          <button type="button" class="modal-close" id="closeNewSurvey">&times;</button>
+        </div>
+        <form id="newSurveyForm">
+          <div>
+            <label for="farmerName">Çiftçi Adı Soyadı *</label>
+            <input type="text" id="farmerName" name="farmer_name" required placeholder="Mehmet Demir">
+          </div>
+
+          <div>
+            <label for="farmerPhone">Çiftçi Telefonu</label>
+            <input type="tel" id="farmerPhone" name="farmer_phone" placeholder="5559876543" pattern="[0-9]{10}">
+          </div>
+
+          <div>
+            <label for="farmerAddress">Adres</label>
+            <input type="text" id="farmerAddress" name="farmer_address" placeholder="Merkez Mahallesi, No: 45">
+          </div>
+
+          <div>
+            <label for="surveyIlce">İlçe *</label>
+            <select id="surveyIlce" name="ilce" required>
+              <option value="">-- Seçiniz --</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="scheduledDate">Planlanan Tarih</label>
+            <input type="date" id="scheduledDate" name="scheduled_date">
+          </div>
+
+          <div>
+            <label for="surveyNotes">Notlar</label>
+            <textarea id="surveyNotes" name="notes" rows="3" placeholder="Randevu saati, özel notlar..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">✅ Planla</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== SURVEY DETAIL MODAL ===== -->
+    <div id="surveyDetailModal" class="modal">
+      <div class="modal-content" style="max-width: 800px;">
+        <div class="modal-header">
+          <h2 id="surveyDetailTitle">📋 Anket Detayı</h2>
+          <button type="button" class="modal-close" id="closeSurveyDetail">&times;</button>
+        </div>
+        <div id="surveyDetailContent"></div>
+      </div>
+    </div>
+
+    <!-- ===== PHOTO UPLOAD MODAL ===== -->
+    <div id="photoModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📷 Fotoğraf Yönetimi</h2>
+          <button type="button" class="modal-close" id="closePhotoModal">&times;</button>
+        </div>
+        <div id="photoContent">
+          <div class="photo-gallery" id="photoGallery"></div>
+          <div style="margin-top: 1.5rem;">
+            <label class="btn-primary" for="photoInput" style="cursor: pointer;">
+              📷 Fotoğraf Ekle
+              <input type="file" id="photoInput" accept="image/*" style="display: none;" multiple>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN VIEW ===== -->
+    <div id="mainView">
+      <div class="actions">
+        <button id="btnNewSurvey" class="btn-primary">➕ Yeni Anket Planla</button>
+        <button id="btnBackup" class="btn-secondary">💾 Yedek İndir</button>
+        <button id="btnRestore" class="btn-secondary">📤 Yedek Yükle</button>
+        <input type="file" id="restoreInput" accept=".json" style="display: none;">
+      </div>
+
+      <!-- Survey Lists -->
+      <div class="survey-lists">
+        <!-- Planned Surveys -->
+        <section id="plannedList">
+          <h2>📋 Planlanan <span id="plannedCount">0</span></h2>
+          <div id="plannedItems" class="survey-items"></div>
+        </section>
+
+        <!-- In Progress Surveys -->
+        <section id="inProgressList">
+          <h2>🔄 Devam Eden <span id="inProgressCount">0</span></h2>
+          <div id="inProgressItems" class="survey-items"></div>
+        </section>
+
+        <!-- Completed Surveys -->
+        <section id="completedList">
+          <h2>✅ Tamamlanan <span id="completedCount">0</span></h2>
+          <div id="completedItems" class="survey-items"></div>
+        </section>
+
+        <!-- Failed Surveys -->
+        <section id="failedList">
+          <h2>❌ Başarısız <span id="failedCount">0</span></h2>
+          <div id="failedItems" class="survey-items"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== SURVEY CONTAINER (SurveyJS) ===== -->
+    <div id="surveyContainer" style="display:none;">
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 id="surveyTitle" style="color: var(--primary);">📝 Anket</h2>
+          <button id="btnCancelSurvey" class="btn-danger btn-small">❌ İptal</button>
+        </div>
+        <div id="surveyJS"></div>
+      </div>
+    </div>
+
+    <!-- ===== DEVTOOLS PANEL ===== -->
+    <div id="devtools" style="display:none;">
+      <h3>🛠️ localStorage Inspector</h3>
+      <textarea id="devtoolsEditor" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="btnSaveDevtools" class="btn-success">💾 Kaydet</button>
+        <button id="btnClearDevtools" class="btn-danger">🗑️ Temizle</button>
+        <button id="btnReloadDevtools" class="btn-secondary">🔄 Yenile</button>
+        <button id="btnCloseDevtools" class="btn-secondary">❌ Kapat</button>
+      </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATIONS ===== -->
+    <div id="toast"></div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+
+  <!-- SurveyJS Core (MIT License) -->
+  <script src="https://unpkg.com/survey-core@1.9.131/survey.core.min.js"></script>
+
+  <!-- jsPDF & autoTable (MIT License) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="/js/survey-definition.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/photo-upload.js"></script>
+  <script src="/js/pdf-export.js"></script>
+  <script src="/js/devtools.js"></script>
+  <script src="/js/app.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('✓ Service Worker kayıtlı:', reg.scope))
+          .catch(err => console.log('✗ Service Worker hatası:', err));
+      });
+    }
+  </script>
+</body>
+</html>
